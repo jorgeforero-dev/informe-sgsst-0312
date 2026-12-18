@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informe SG-SST · Autoevaluación de Estándares Mínimos (Res. 0312 de 2019)</title>
+  <meta name="description" content="Genera el informe en Word de la autoevaluación de Estándares Mínimos del SG-SST (Resolución 0312 de 2019) con vista previa en vivo. Funciona en el navegador; los datos no salen de tu equipo." />
+  <link rel="stylesheet" href="src/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%2310b981%27 d=%27M12 2 3 6v5c0 5.5 3.8 10.3 9 11.5 5.2-1.200 9-6 9-11.500V6z%27/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m5.6-4A12 12 0 0112 2.9 12 12 0 013.4 6 12 12 0 003 9c0 5.6 3.8 10.3 9 11.6 5.2-1.3 9-6 9-11.6 0-1-.1-2-.4-3z"/></svg>
+      <div>
+        <h1>Informe de Autoevaluación SG-SST</h1>
+        <p>Resolución 0312 de 2019 · Tablas de 7, 21 y 60 estándares</p>
+      </div>
+    </div>
+    <div class="privacy" title="Todo se procesa en tu navegador">🔒 Tus datos no salen de este equipo ni se guardan</div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" id="panel">
+
+      <div id="borrador-banner" class="banner" hidden></div>
+
+      <details open class="card">
+        <summary><span class="n">1</span> Cargar respaldo</summary>
+        <div class="body">
+          <label class="drop" id="drop">
+            <input type="file" id="file-json" accept=".json,application/json" hidden />
+            <strong>Arrastra aquí el Respaldo JSON</strong>
+            <span>o haz clic para elegirlo</span>
+          </label>
+          <p class="hint">Es el archivo que descarga el sistema de autoevaluación con el botón <em>Respaldo JSON</em>. También puedes diligenciar todo directamente aquí.</p>
+          <div class="row">
+            <button class="btn ghost" data-demo="respaldo_demo_60_moderado">Ejemplo 60 est.</button>
+            <button class="btn ghost" data-demo="respaldo_demo_21">Ejemplo 21 est.</button>
+            <button class="btn ghost" data-demo="respaldo_demo_7">Ejemplo 7 est.</button>
+            <button class="btn ghost" data-demo="respaldo_demo_60_critico">Ejemplo crítico</button>
+          </div>
+          <div class="borrador">
+            <div class="row wrap">
+              <button class="btn ghost small" id="btn-guardar-borrador" title="Guarda una copia solo en este navegador">Guardar borrador</button>
+              <button class="btn ghost small" id="btn-restaurar-borrador">Restaurar borrador</button>
+              <button class="btn link small" id="btn-borrar-borrador">Borrar borrador</button>
+            </div>
+            <p class="hint" id="borrador-info">Opcional. El borrador se guarda únicamente en este navegador (no se envía a ningún servidor). En equipos compartidos, mejor descarga el respaldo y borra el borrador.</p>
+          </div>
+          <div id="avisos" class="avisos" hidden></div>
+        </div>
+      </details>
+
+      <details open class="card">
+        <summary><span class="n">2</span> Datos de la empresa</summary>
+        <div class="body grid2">
+          <label class="full">Razón social<input id="emp-razon" /></label>
+          <label>NIT<input id="emp-nit" /></label>
+          <label>Año evaluado<input id="emp-anio" type="number" /></label>
+          <label>Fecha de aplicación<input id="emp-fecha" type="date" /></label>
+          <label>N.º de trabajadores<input id="emp-trabajadores" type="number" min="1" /></label>
+          <label>Clase de riesgo
+            <select id="emp-riesgo"><option value="">Seleccione…</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option></select>
+          </label>
+          <label class="full">Responsable del SG-SST<input id="emp-responsable" placeholder="Nombre completo" /></label>
+          <label class="check full"><input type="checkbox" id="emp-agro" /> Unidad de producción agropecuaria (Art. 7)</label>
+          <div id="tabla-info" class="tabla-info full"></div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="n">3</span> Logos del informe <small>(opcional)</small></summary>
+        <div class="body grid2">
+          <div class="logo-box">
+            <span>Logo del consultor / firma</span>
+            <div class="logo-prev" id="prev-consultora">Sin logo</div>
+            <div class="row"><label class="btn ghost small">Elegir<input type="file" id="logo-consultora" accept="image/*" hidden /></label><button class="btn link small" data-quitar="consultora">Quitar</button></div>
+          </div>
+          <div class="logo-box">
+            <span>Logo de la empresa evaluada</span>
+            <div class="logo-prev" id="prev-empresa">Sin logo</div>
+            <div class="row"><label class="btn ghost small">Elegir<input type="file" id="logo-empresa" accept="image/*" hidden /></label><button class="btn link small" data-quitar="empresa">Quitar</button></div>
+          </div>
+          <p class="hint full">Aparecen en el encabezado de cada página (izquierda y derecha). PNG, JPG o SVG.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="n">4</span> Calificación de ítems</summary>
+        <div class="body">
+          <div class="row wrap">
+            <select id="f-ciclo"><option value="">Todos los ciclos</option><option>PLANEAR</option><option>HACER</option><option>VERIFICAR</option><option>ACTUAR</option></select>
+            <input id="f-buscar" placeholder="Buscar código o ítem…" />
+            <button class="btn ghost small" id="btn-todos">Marcar visibles: Cumple</button>
+            <button class="btn link small" id="btn-limpiar">Limpiar visibles</button>
+          </div>
+          <div class="tabla-scroll"><table class="items"><thead><tr><th>Cód.</th><th>Ítem</th><th>Calificación</th><th>Evidencia</th></tr></thead><tbody id="items-body"></tbody></table></div>
+        </div>
+      </details>
+
+      <details class="card" id="card-plan">
+        <summary><span class="n">5</span> Plan de Mejoramiento <span class="badge" id="badge-plan">0</span></summary>
+        <div class="body" id="plan-body"><p class="hint">Se habilita para los ítems calificados «No cumple». Allí puedes adjuntar imágenes (capturas o fotos) que se incluyen en el Anexo C del informe.</p></div>
+      </details>
+
+      <details class="card">
+        <summary><span class="n">6</span> Opciones del informe</summary>
+        <div class="body">
+          <label class="check"><input type="checkbox" id="op-anexo" checked /> Incluir Anexo A: detalle por ítem (60 filas)</label>
+        </div>
+      </details>
+
+      <p class="foot">Base normativa: Resolución 0312 de 2019, Arts. 3, 7, 8, 9, 15, 16, 26, 27 y 28. Ver <code>docs/NORMA.md</code>.</p>
+    </aside>
+
+    <section class="preview-wrap">
+      <div class="bar">
+        <div class="kpis">
+          <div><b id="k-puntaje">—</b><span>Puntaje</span></div>
+          <div><b id="k-nivel" class="pill">—</b><span>Valoración Art. 28</span></div>
+          <div><b id="k-tabla">—</b><span>Tabla aplicable</span></div>
+          <div><b id="k-arl">—</b><span>Límite reporte a la ARL</span></div>
+        </div>
+        <div class="row">
+          <span id="sin-guardar" class="sin-guardar" hidden>● Cambios sin respaldar</span>
+          <button class="btn ghost" id="btn-json">Descargar respaldo</button>
+          <button class="btn primary" id="btn-docx">Descargar informe (.docx)</button>
+        </div>
+      </div>
+      <div id="estado-prev" class="estado-prev">Cargando vista previa…</div>
+      <div id="preview" class="preview"></div>
+    </section>
+  </main>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/docx.min.js"></script>
+  <script src="vendor/docx-preview.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="data/catalogo.js"></script>
+  <script src="data/ejemplos.js"></script>
+  <script src="src/logic.js"></script>
+  <script src="src/report.js"></script>
+  <script src="src/charts.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
