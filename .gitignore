@@ -1,0 +1,12 @@
+node_modules/
+# Datos reales de empresas: NO subir a GitHub
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+respaldo_sgsst_*.json
+Informe*.docx
+*.docx
+!docs/*.docx
+.DS_Store
+_site/
