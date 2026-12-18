@@ -1,0 +1,16 @@
+{
+  "name": "informe-sgsst-0312",
+  "version": "1.0.0",
+  "description": "Generador del informe de autoevaluación de Estándares Mínimos del SG-SST (Resolución 0312 de 2019) con vista previa en el navegador.",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 8080",
+    "build:ejemplos": "node scripts/build-ejemplos.js",
+    "build:site": "node scripts/build-site.js"
+  },
+  "devDependencies": {
+    "docx": "8.5.0",
+    "jszip": "3.10.1"
+  }
+}
